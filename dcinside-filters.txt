@@ -1,0 +1,63 @@
+! Title: DCInside Cosmetic Filters
+! Description: Companion cosmetic filters for DCInside Gallery Info Widget and additional layout tweaks.
+! Homepage: https://github.com/musikpark/dcinside-userscripts
+
+! Replace Realtime Best post icons
+gall.dcinside.com##.gall_list .gall_tit :is(.icon_lbtimebest, .icon_btimebest):style(background-position: 0 -161px !important;)
+! Hide the post number column
+gall.dcinside.com##.gall_list :is(.gall_num, thead th:first-child, colgroup col:first-child)
+! Hide notice posts
+gall.dcinside.com##.gall_list .gall_subject:has-text(/^\s*공지\s*$/):upward(tr)
+
+! Replace Realtime Best author badges with a warning symbol
+gall.dcinside.com##.gall_list .writer_nikcon img[src*="/bestcon"]
+gall.dcinside.com##.gall_list .writer_nikcon:has(img[src*="/bestcon"])::after:style(content: "⚠" !important; color: #e53935 !important; font-weight: bold !important; margin-left: 3px !important;)
+
+! Hide the top links and reduce header height
+gall.dcinside.com##.clear.area_links
+gall.dcinside.com##.dcheader.typea .dchead:style(height: 70px !important;)
+gall.dcinside.com##.dcheader.typea .dclogo:style(top: 15px !important;)
+gall.dcinside.com##.dcheader.typea .wrap_search:style(top: 12px !important;)
+
+! Hide People, Events, and Advertising navigation links; restore separator
+gall.dcinside.com,www.dcinside.com,mall.dcinside.com##li:has(> a.link_gnb:is([url_code="prgallery"], [url_code="event"], [url_code="ads"]))
+gall.dcinside.com,www.dcinside.com,mall.dcinside.com##.gnb_list a.link_gnb[url_code="migallery"]::after:style(content: "" !important; display: inline-block; width: 1px; height: 12px; background: rgba(255,255,255,0.2); margin-left: 20px; vertical-align: -1px;)
+! Hide the post count in the navigation bar
+gall.dcinside.com,www.dcinside.com##.gall_exposure
+
+! Hide Realtime Best, DC Media, and recommended-post sidebar widgets
+gall.dcinside.com##:is(.r_timebest, .r_recommend).content_box
+gall.dcinside.com,www.dcinside.com##.r_dcmedia.content_box
+! The custom widget border is managed by the userscript
+
+! Hide Copy Gallery URL and Usage Guide; tighten gallery header spacing
+gall.dcinside.com##.page_head :is(.adr_copy, .gall_useinfo)
+gall.dcinside.com###container.listwrap > .left_content > header:style(border-bottom: 0 !important; margin-bottom: 0 !important;)
+gall.dcinside.com###container.listwrap > .left_content > header .page_head:style(height: 30px !important; margin-bottom: 0 !important;)
+gall.dcinside.com###container.listwrap > .left_content .list_array_option:style(margin-top: 0 !important;)
+gall.dcinside.com##main.listwrap.clear:style(margin-top: 15px !important;)
+gall.dcinside.com##.dc-regular-issue-origin:style(height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important;)
+
+! Hide footer and unused ad space
+gall.dcinside.com,www.dcinside.com,gallog.dcinside.com##footer.dcfoot
+gall.dcinside.com##.stickyunit_rail
+www.dcinside.com##.rightbanner
+
+! Hide Realtime Best recommendation, repost, report, and share buttons
+gall.dcinside.com##:is(.btn_silbechu, .btn_svc.btn_cloned, .btn_report, .clear.list_sns)
+
+! Hide Realtime Best and random recommended posts on the main page
+www.dcinside.com##:is(.left_content, .dcmedia.content_box)
+! Hide random recommended posts on the galleries landing page
+gall.dcinside.com##:matches-path(/^\/$/) .left_content > :not(.hotcate_list.clear, .allandrank.clear)
+
+! Seasonal: hide Recap entry
+gall.dcinside.com##.recap_entry
+gall.dcinside.com###visit_history.rc26-on .newvisit_history:style(padding-right: 66px !important;)
+gall.dcinside.com###visit_history.rc26-on .bnt_visit_next:style(right: 51px !important;)
+gall.dcinside.com###visit_history.rc26-on .bnt_newvisit_more:style(right: 12px !important;)
+
+! Seasonal: hide gallery activity ranking
+gall.dcinside.com##.our_rank_tab
+! This broad rule may hide unrelated forms. Disable it if it causes issues.
+gall.dcinside.com##.view_content_wrap > form
