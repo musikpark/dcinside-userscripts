@@ -9,8 +9,10 @@ gall.dcinside.com##.gall_list :is(.gall_num, thead th:first-child, colgroup col:
 ! 게시글 목록 공지
 gall.dcinside.com##.gall_list .gall_subject:has-text(/^\s*공지\s*$/):upward(tr)
 
-! 실베 갤러콘 숨기기 및 주의표시
-gall.dcinside.com##.gall_list .writer_nikcon img[src*="/bestcon"]
+! 실베 갤러콘 숨기기 및 주의표시 (글 목록, 본문, 댓글)
+gall.dcinside.com##img[src*="/dc/w/images/bestcon"]
+gall.dcinside.com##.gall_list .writer_nikcon:has(img[src*="/bestcon"])::after:style(content: "⚠" !important; color: #e53935 !important; font-weight: bold !important; margin-left: 3px !important;)
+
 gall.dcinside.com##.gall_list .writer_nikcon:has(img[src*="/bestcon"])::after:style(content: "⚠" !important; color: #e53935 !important; font-weight: bold !important; margin-left: 3px !important;)
 
 ! 상단 리스트 제거 및 헤더 높이
